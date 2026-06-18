@@ -1,0 +1,114 @@
+<!-- pages/join/join.wxml - 加入目标页 -->
+<view class="page-container">
+
+  <!-- 顶部插图区 -->
+  <view class="hero-area">
+    <text class="hero-emoji">🔗</text>
+    <text class="hero-title">加入存钱目标</text>
+    <text class="hero-sub">输入伙伴分享的邀请码，一起存钱！</text>
+  </view>
+
+  <!-- 邀请码输入 -->
+  <view class="card code-card">
+    <text class="field-label">输入邀请码</text>
+    <view class="code-input-wrap">
+      <input
+        class="code-input"
+        placeholder="请输入6位邀请码"
+        placeholder-style="color:#cccccc;font-size:32rpx"
+        maxlength="6"
+        value="{{inviteCode}}"
+        bindinput="onInviteCodeInput"
+        focus="{{true}}"
+      />
+    </view>
+    <view class="code-dots">
+      <view
+        wx:for="{{[0,1,2,3,4,5]}}"
+        wx:key="*this"
+        class="code-dot {{inviteCode.length > item ? 'dot-filled' : ''}}"
+      >
+        <text wx:if="{{inviteCode.length > item}}">{{inviteCode[item]}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 查询按钮（小于6位时显示） -->
+  <view class="search-wrap" wx:if="{{inviteCode.length > 0 && inviteCode.length < 6}}">
+    <button class="btn-search" bindtap="queryGoalByCode">查询目标</button>
+  </view>
+
+  <!-- 加载中 -->
+  <view wx:if="{{previewing}}" class="loading-wrap">
+    <view class="loading-spinner"></view>
+    <text style="font-size:26rpx;color:#999">查询中...</text>
+  </view>
+
+  <!-- 目标预览卡片 -->
+  <view wx:if="{{previewGoal && !previewing}}" class="card preview-card">
+    <!-- 目标图片或 emoji -->
+    <view class="preview-header">
+      <image
+        wx:if="{{previewGoal.imageUrl}}"
+        class="preview-img"
+        src="{{previewGoal.imageUrl}}"
+        mode="aspectFill"
+      />
+      <view wx:else class="preview-emoji-wrap">
+        <text class="preview-emoji">🎯</text>
+      </view>
+    </view>
+
+    <!-- 目标信息 -->
+    <view class="preview-info">
+      <text class="preview-name">{{previewGoal.name}}</text>
+      <!-- 已完成/归档提示 -->
+      <view wx:if="{{previewGoal.isCompleted}}" class="status-badge status-completed">
+        <text>🎉 目标已完成</text>
+      </view>
+      <view wx:elif="{{previewGoal.isArchived}}" class="status-badge status-archived">
+        <text>📦 目标已归档</text>
+      </view>
+
+      <!-- 进度条 -->
+      <view class="preview-progress-wrap">
+        <view class="preview-progress-bar" style="width: {{previewGoal.progress}}%"></view>
+      </view>
+      <text class="preview-progress-text">已完成 {{previewGoal.progress}}%</text>
+
+      <!-- 数据行 -->
+      <view class="preview-stats">
+        <view class="preview-stat">
+          <text class="preview-stat-value">¥{{previewGoal.totalAmountYuan}}</text>
+          <text class="preview-stat-label">目标金额</text>
+        </view>
+        <view class="preview-stat">
+          <text class="preview-stat-value text-primary">{{previewGoal.memberCount}}</text>
+          <text class="preview-stat-label">成员数</text>
+        </view>
+        <view class="preview-stat">
+          <text class="preview-stat-value {{previewGoal.remainingDays <= 7 ? 'text-danger' : ''}}">{{previewGoal.remainingDays}}</text>
+          <text class="preview-stat-label">剩余天数</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 加入按钮 -->
+    <button
+      class="btn-join {{(previewGoal.isCompleted || previewGoal.isArchived) ? 'btn-disabled' : ''}} {{joining ? 'btn-disabled' : ''}}"
+      bindtap="onJoin"
+      disabled="{{previewGoal.isCompleted || previewGoal.isArchived || joining}}"
+    >
+      {{joining ? '加入中...' : (previewGoal.isCompleted ? '目标已完成' : previewGoal.isArchived ? '目标已归档' : '加入目标 🎯')}}
+    </button>
+  </view>
+
+  <!-- 提示文字 -->
+  <view class="tips-card" wx:if="{{!previewGoal && !previewing}}">
+    <text class="tips-title">如何获取邀请码？</text>
+    <text class="tips-item">1. 让伙伴打开已创建的目标</text>
+    <text class="tips-item">2. 点击顶部右角「邀请」按钮</text>
+    <text class="tips-item">3. 复制邀请码发给你</text>
+  </view>
+
+</view>

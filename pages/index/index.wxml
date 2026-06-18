@@ -1,0 +1,137 @@
+<!-- pages/index/index.wxml - 首页 -->
+<view class="page-container">
+  <!-- 顶部用户信息栏 -->
+  <view class="header">
+    <view class="header-left">
+      <view class="welcome-text">
+        <text class="text-sub">你好，</text>
+        <text class="user-name">{{userInfo ? userInfo.nickName : '小伙伴'}}</text>
+      </view>
+      <text class="header-sub">一起为梦想存钱 💪</text>
+    </view>
+    <view class="header-right">
+      <button
+        class="avatar-btn"
+        open-type="{{userInfo ? '' : 'getUserProfile'}}"
+        bindtap="{{userInfo ? '' : 'onGetUserProfile'}}"
+      >
+        <image
+          wx:if="{{userInfo && userInfo.avatarUrl}}"
+          class="user-avatar"
+          src="{{userInfo.avatarUrl}}"
+          mode="aspectFill"
+        />
+        <view wx:else class="avatar-placeholder">
+          <text>👤</text>
+        </view>
+      </button>
+    </view>
+  </view>
+
+  <!-- 操作入口 -->
+  <view class="action-bar">
+    <view class="action-item" bindtap="goToCreate">
+      <text class="action-icon">✨</text>
+      <text class="action-label">创建目标</text>
+    </view>
+    <view class="action-divider"></view>
+    <view class="action-item" bindtap="goToJoin">
+      <text class="action-icon">🔗</text>
+      <text class="action-label">加入目标</text>
+    </view>
+  </view>
+
+  <!-- 加载中 -->
+  <view wx:if="{{loading}}" class="loading-wrap">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <!-- 目标列表 -->
+  <view wx:elif="{{hasGoals}}" class="goal-list">
+    <view
+      wx:for="{{goals}}"
+      wx:key="_id"
+      class="goal-card"
+      bindtap="goToDetail"
+      data-id="{{item._id}}"
+    >
+      <!-- 目标图片/emoji -->
+      <view class="goal-card-header">
+        <view class="goal-img-wrap">
+          <image
+            wx:if="{{item.imageUrl}}"
+            class="goal-img"
+            src="{{item.imageUrl}}"
+            mode="aspectFill"
+          />
+          <view wx:else class="goal-emoji-wrap">
+            <text class="goal-emoji">{{item.emoji}}</text>
+          </view>
+        </view>
+        <!-- 剩余天数 badge -->
+        <view class="goal-badge {{item.remainingDays <= 7 ? 'badge-red' : item.remainingDays <= 30 ? 'badge-orange' : 'badge-green'}}">
+          <text>{{item.remainingDaysText}}</text>
+        </view>
+      </view>
+
+      <!-- 目标信息 -->
+      <view class="goal-card-body">
+        <text class="goal-name">{{item.name}}</text>
+
+        <!-- 进度条 -->
+        <view class="progress-section">
+          <view class="progress-wrap">
+            <view class="progress-bar" style="width: {{item.progress}}%"></view>
+          </view>
+          <view class="progress-text-row">
+            <text class="text-sub" style="font-size:22rpx">¥{{item.savedAmountYuan}} / ¥{{item.totalAmountYuan}}</text>
+            <text class="progress-percent text-primary">{{item.progress}}%</text>
+          </view>
+        </view>
+
+        <!-- 底部：今日应存 + 成员头像 -->
+        <view class="goal-card-footer">
+          <view class="daily-hint">
+            <text class="text-sub" style="font-size:22rpx">今日应存 </text>
+            <text class="daily-amount">¥{{item.dailyTotalYuan}}</text>
+          </view>
+
+          <!-- 成员头像组 -->
+          <view class="member-avatars">
+            <view
+              wx:for="{{item.displayMembers}}"
+              wx:key="openid"
+              wx:for-item="member"
+              class="member-avatar-wrap"
+            >
+              <image
+                wx:if="{{member.avatarUrl}}"
+                class="member-avatar"
+                src="{{member.avatarUrl}}"
+                mode="aspectFill"
+              />
+              <view wx:else class="member-avatar-default">
+                <text>{{member.nickName ? member.nickName[0] : '?'}}</text>
+              </view>
+            </view>
+            <view wx:if="{{item.moreMembers > 0}}" class="member-more">
+              <text>+{{item.moreMembers}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view wx:else class="empty-state">
+    <text class="empty-icon">🎯</text>
+    <text class="empty-title">还没有存钱目标</text>
+    <text class="empty-desc">创建你的第一个存钱目标，\n和伙伴一起为梦想努力吧！</text>
+    <button class="btn-primary empty-btn" bindtap="goToCreate">创建存钱目标</button>
+  </view>
+
+  <!-- 底部安全区 -->
+  <view style="height: 120rpx;"></view>
+</view>

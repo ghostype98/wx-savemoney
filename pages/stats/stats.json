@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "统计排行",
+  "enablePullDownRefresh": true,
+  "backgroundColor": "#f5f5f5",
+  "usingComponents": {}
+}

@@ -1,0 +1,117 @@
+<!-- pages/stats/stats.wxml - 统计排行页 -->
+<view class="page-container">
+
+  <!-- 顶部标题栏 -->
+  <view class="page-header">
+    <text class="page-title">数据统计</text>
+    <text class="page-sub">与伙伴共同努力</text>
+  </view>
+
+  <!-- 加载中 -->
+  <view wx:if="{{loading}}" class="loading-wrap">
+    <view class="loading-spinner"></view>
+    <text style="font-size:26rpx;color:#999">加载中...</text>
+  </view>
+
+  <view wx:else>
+    <!-- 团队总览卡片 -->
+    <view class="card overview-card">
+      <text class="section-title">📊 团队总览</text>
+      <view class="overview-grid">
+        <view class="overview-item">
+          <text class="overview-value">{{totalGoals}}</text>
+          <text class="overview-label">目标数</text>
+        </view>
+        <view class="overview-divider"></view>
+        <view class="overview-item">
+          <text class="overview-value text-primary">¥{{totalSavedYuan}}</text>
+          <text class="overview-label">总存入</text>
+        </view>
+        <view class="overview-divider"></view>
+        <view class="overview-item">
+          <text class="overview-value">{{completedGoals}}</text>
+          <text class="overview-label">已完成</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 本月存入趋势 -->
+    <view class="card">
+      <text class="section-title">📈 近14天存入趋势</text>
+      <view class="chart-container">
+        <!-- 纯 CSS 模拟柱状图 -->
+        <view class="bar-chart">
+          <view
+            wx:for="{{monthlyTrend}}"
+            wx:key="date"
+            class="bar-item"
+          >
+            <text wx:if="{{item.amount > 0}}" class="bar-amount">{{item.amountYuan}}</text>
+            <view class="bar-wrap">
+              <view
+                class="bar {{item.isToday ? 'bar-today' : ''}} {{item.amount === 0 ? 'bar-empty' : ''}}"
+                style="height: {{item.barHeight > 0 ? item.barHeight : 4}}%"
+              ></view>
+            </view>
+            <text class="bar-label {{item.isToday ? 'bar-label-today' : ''}}">{{item.dateLabel}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 成员贡献排行榜 -->
+    <view class="card">
+      <text class="section-title">🏆 成员贡献排行</text>
+      <view wx:if="{{memberRankList.length > 0}}" class="rank-list">
+        <view
+          wx:for="{{memberRankList}}"
+          wx:key="openid"
+          class="rank-item {{item.rank <= 3 ? 'rank-top' : ''}}"
+        >
+          <!-- 排名/奖牌 -->
+          <text class="rank-medal">{{item.medal}}</text>
+          <!-- 头像 -->
+          <image
+            wx:if="{{item.avatarUrl}}"
+            class="rank-avatar"
+            src="{{item.avatarUrl}}"
+            mode="aspectFill"
+          />
+          <view wx:else class="rank-avatar-default">
+            <text>{{item.nickName ? item.nickName[0] : '?'}}</text>
+          </view>
+          <!-- 信息 -->
+          <view class="rank-info">
+            <text class="rank-name">{{item.nickName}}</text>
+            <view class="rank-amount-row">
+              <text class="rank-amount text-primary">¥{{item.totalSavedYuan}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+      <view wx:else class="empty-rank">
+        <text class="text-sub">还没有存入记录，快去存第一笔！</text>
+      </view>
+    </view>
+
+    <!-- 激励徽章 -->
+    <view class="card" wx:if="{{badges.length > 0}}">
+      <text class="section-title">🎖️ 我的成就徽章</text>
+      <view class="badge-grid">
+        <view
+          wx:for="{{badges}}"
+          wx:key="name"
+          class="badge-item"
+        >
+          <text class="badge-icon">{{item.icon}}</text>
+          <text class="badge-name">{{item.name}}</text>
+          <text class="badge-desc">{{item.desc}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 底部安全区 -->
+    <view style="height: 60rpx;"></view>
+  </view>
+
+</view>

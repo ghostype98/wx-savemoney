@@ -1,0 +1,170 @@
+<!-- pages/detail/detail.wxml - 目标详情页 -->
+<view class="page-container" wx:if="{{!loading}}">
+
+  <!-- 顶部大卡片：目标图片背景 -->
+  <view class="hero-card">
+    <image
+      wx:if="{{goal.imageUrl}}"
+      class="hero-bg"
+      src="{{goal.imageUrl}}"
+      mode="aspectFill"
+    />
+    <view wx:else class="hero-bg hero-bg-gradient"></view>
+    <view class="hero-overlay"></view>
+
+    <!-- 顶部右角：邀请按钮 -->
+    <view class="hero-actions">
+      <view class="invite-btn" bindtap="copyInviteCode">
+        <text>邀请 {{goal.inviteCode}}</text>
+      </view>
+    </view>
+
+    <!-- 目标信息 -->
+    <view class="hero-content">
+      <!-- 完成标签 -->
+      <view wx:if="{{goal.isCompleted}}" class="completed-badge">
+        <text>🎉 已完成</text>
+      </view>
+      <text class="hero-title">{{goal.name}}</text>
+      <text class="hero-amount">¥ {{goal.totalAmountYuan}}</text>
+
+      <!-- 进度条 -->
+      <view class="hero-progress">
+        <view class="hero-progress-bar-wrap">
+          <view class="hero-progress-bar" style="width: {{goal.progress}}%"></view>
+        </view>
+        <text class="hero-progress-text">已存 {{goal.progress}}%</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 数据概览行 -->
+  <view class="stats-row card">
+    <view class="stat-item">
+      <text class="stat-value text-primary">¥{{goal.savedAmountYuan}}</text>
+      <text class="stat-label">已存</text>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="stat-item">
+      <text class="stat-value">¥{{goal.remainingAmountYuan}}</text>
+      <text class="stat-label">还差</text>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="stat-item">
+      <text class="stat-value {{remainingDays <= 7 ? 'text-danger' : ''}}">{{remainingDays}}</text>
+      <text class="stat-label">剩余天数</text>
+    </view>
+  </view>
+
+  <!-- 今日任务卡片 -->
+  <view wx:if="{{!goal.isCompleted}}" class="card today-task-card">
+    <text class="section-title">📅 今日存钱任务</text>
+    <view class="today-total-row">
+      <text class="today-label">团队今日应存</text>
+      <text class="today-amount">¥{{dailyTotalStr}}</text>
+    </view>
+    <view class="divider"></view>
+    <!-- 每人应存 -->
+    <view class="per-person-list">
+      <view
+        wx:for="{{dailyPerPerson}}"
+        wx:key="openid"
+        class="per-person-item {{item.openid === currentOpenid ? 'self-item' : ''}}"
+      >
+        <view class="per-person-left">
+          <view class="pp-indicator {{item.openid === currentOpenid ? 'pp-indicator-self' : ''}}"></view>
+          <text class="pp-name">{{item.openid === currentOpenid ? '我' : '成员'}}</text>
+        </view>
+        <text class="pp-amount">¥{{item.amountStr}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 成员列表 -->
+  <view class="card">
+    <text class="section-title">👥 成员贡献</text>
+    <view
+      wx:for="{{members}}"
+      wx:key="openid"
+      class="member-item"
+    >
+      <image
+        wx:if="{{item.avatarUrl}}"
+        class="member-avatar"
+        src="{{item.avatarUrl}}"
+        mode="aspectFill"
+      />
+      <view wx:else class="member-avatar-default">
+        <text>{{item.nickName ? item.nickName[0] : '?'}}</text>
+      </view>
+      <view class="member-info">
+        <view class="member-name-row">
+          <text class="member-name">{{item.nickName}}{{item.openid === currentOpenid ? '（我）' : ''}}</text>
+          <text class="member-saved">¥{{item.savedAmountYuan}}</text>
+        </view>
+        <!-- 贡献进度条 -->
+        <view class="member-progress-wrap">
+          <view class="member-progress-bar" style="width: {{item.percentage}}%"></view>
+        </view>
+        <text class="member-percentage text-sub">贡献 {{item.percentage}}%</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 存入记录 timeline -->
+  <view class="card records-card">
+    <text class="section-title">📝 最近记录</text>
+    <view wx:if="{{records.length > 0}}" class="timeline">
+      <view
+        wx:for="{{records}}"
+        wx:key="_id"
+        class="timeline-item"
+      >
+        <view class="timeline-dot"></view>
+        <view class="timeline-content">
+          <view class="record-header">
+            <image
+              wx:if="{{item.avatarUrl}}"
+              class="record-avatar"
+              src="{{item.avatarUrl}}"
+              mode="aspectFill"
+            />
+            <view wx:else class="record-avatar-default">
+              <text>{{item.nickName ? item.nickName[0] : '?'}}</text>
+            </view>
+            <view class="record-info">
+              <text class="record-name">{{item.nickName}}</text>
+              <text class="record-time text-sub">{{item.timeText}}</text>
+            </view>
+            <text class="record-amount text-primary">+¥{{item.amountYuan}}</text>
+          </view>
+          <text wx:if="{{item.note}}" class="record-note text-sub">{{item.note}}</text>
+        </view>
+      </view>
+    </view>
+    <view wx:else class="empty-records">
+      <text class="text-sub">还没有存入记录，快来第一个存入吧！</text>
+    </view>
+  </view>
+
+  <!-- 底部安全区 -->
+  <view style="height: 160rpx;"></view>
+</view>
+
+<!-- 加载中骨架屏 -->
+<view wx:else class="loading-container">
+  <view class="skeleton-hero"></view>
+  <view class="skeleton-stats"></view>
+  <view class="skeleton-card"></view>
+</view>
+
+<!-- 底部：记录存入大按钮 -->
+<view class="bottom-bar" wx:if="{{!loading && !goal.isCompleted}}">
+  <button class="btn-deposit" bindtap="goToDeposit">记录存入 💰</button>
+</view>
+
+<view class="bottom-bar completed-bar" wx:if="{{!loading && goal.isCompleted}}">
+  <view class="completed-tip">
+    <text>🎉 目标已达成，恭喜！</text>
+  </view>
+</view>

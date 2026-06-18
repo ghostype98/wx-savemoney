@@ -1,0 +1,78 @@
+<!-- pages/deposit/deposit.wxml - 存入提交页 -->
+<view class="page-container">
+
+  <!-- 目标名称展示 -->
+  <view class="goal-info-bar">
+    <text class="goal-label">正在为</text>
+    <text class="goal-name">「{{goalName}}」</text>
+    <text class="goal-label">存入</text>
+  </view>
+
+  <!-- 金额大字显示 -->
+  <view class="amount-display-wrap">
+    <view class="amount-display">
+      <text class="amount-symbol">¥</text>
+      <text class="amount-value {{inputAmount ? '' : 'amount-placeholder'}}">
+        {{inputAmount || '0.00'}}
+      </text>
+      <view class="amount-cursor"></view>
+    </view>
+
+    <!-- 建议金额提示 -->
+    <view class="suggestion-wrap" wx:if="{{dailyTotal > 0}}" bindtap="fillSuggestion">
+      <text class="suggestion-text">今日建议: ¥{{dailyTotalStr}}</text>
+      <text class="suggestion-tap">点击填入</text>
+    </view>
+  </view>
+
+  <!-- 备注输入 -->
+  <view class="note-wrap">
+    <input
+      class="note-input"
+      placeholder="添加备注（可选，如：发工资了 🎉）"
+      placeholder-style="color: #cccccc;"
+      maxlength="50"
+      value="{{note}}"
+      bindinput="onNoteInput"
+      adjust-position="{{false}}"
+    />
+  </view>
+
+  <!-- 自定义数字键盘 -->
+  <view class="keyboard">
+    <view class="keyboard-row">
+      <view class="key-btn" bindtap="onKeyPress" data-key="1"><text>1</text></view>
+      <view class="key-btn" bindtap="onKeyPress" data-key="2"><text>2</text></view>
+      <view class="key-btn" bindtap="onKeyPress" data-key="3"><text>3</text></view>
+    </view>
+    <view class="keyboard-row">
+      <view class="key-btn" bindtap="onKeyPress" data-key="4"><text>4</text></view>
+      <view class="key-btn" bindtap="onKeyPress" data-key="5"><text>5</text></view>
+      <view class="key-btn" bindtap="onKeyPress" data-key="6"><text>6</text></view>
+    </view>
+    <view class="keyboard-row">
+      <view class="key-btn" bindtap="onKeyPress" data-key="7"><text>7</text></view>
+      <view class="key-btn" bindtap="onKeyPress" data-key="8"><text>8</text></view>
+      <view class="key-btn" bindtap="onKeyPress" data-key="9"><text>9</text></view>
+    </view>
+    <view class="keyboard-row">
+      <view class="key-btn key-dot" bindtap="onKeyPress" data-key="."><text>.</text></view>
+      <view class="key-btn" bindtap="onKeyPress" data-key="0"><text>0</text></view>
+      <view class="key-btn key-del" bindtap="onKeyPress" data-key="del">
+        <text class="del-icon">⌫</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 确认存入按钮 -->
+  <view class="confirm-wrap">
+    <button
+      class="btn-confirm {{submitting ? 'btn-disabled' : ''}}"
+      bindtap="onSubmit"
+      disabled="{{submitting}}"
+    >
+      {{submitting ? '提交中...' : '确认存入'}}
+    </button>
+  </view>
+
+</view>

@@ -1,0 +1,210 @@
+/* pages/deposit/deposit.wxss - 存入提交页样式 */
+
+.page-container {
+  min-height: 100vh;
+  background: #f9f9f9;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 目标信息栏 */
+.goal-info-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32rpx 24rpx 16rpx;
+  flex-wrap: wrap;
+  gap: 4rpx;
+}
+
+.goal-label {
+  font-size: 28rpx;
+  color: #999999;
+}
+
+.goal-name {
+  font-size: 28rpx;
+  color: #07C160;
+  font-weight: 600;
+}
+
+/* 金额大字显示区 */
+.amount-display-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40rpx 40rpx 24rpx;
+  background: #ffffff;
+  margin: 0 24rpx;
+  border-radius: 16rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.06);
+}
+
+.amount-display {
+  display: flex;
+  align-items: flex-end;
+  gap: 4rpx;
+}
+
+.amount-symbol {
+  font-size: 48rpx;
+  font-weight: 600;
+  color: #333333;
+  padding-bottom: 8rpx;
+}
+
+.amount-value {
+  font-size: 88rpx;
+  font-weight: 700;
+  color: #333333;
+  min-width: 200rpx;
+  text-align: left;
+  line-height: 1;
+}
+
+.amount-placeholder {
+  color: #cccccc;
+}
+
+.amount-cursor {
+  width: 4rpx;
+  height: 72rpx;
+  background: #07C160;
+  margin-bottom: 8rpx;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+/* 建议金额 */
+.suggestion-wrap {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-top: 20rpx;
+  padding: 12rpx 24rpx;
+  background: rgba(7, 193, 96, 0.08);
+  border-radius: 30rpx;
+  border: 1rpx solid rgba(7, 193, 96, 0.2);
+}
+
+.suggestion-text {
+  font-size: 26rpx;
+  color: #07C160;
+}
+
+.suggestion-tap {
+  font-size: 22rpx;
+  color: #07C160;
+  border: 1rpx solid #07C160;
+  border-radius: 12rpx;
+  padding: 2rpx 12rpx;
+}
+
+/* 备注输入 */
+.note-wrap {
+  margin: 20rpx 24rpx;
+  background: #ffffff;
+  border-radius: 12rpx;
+  padding: 0 24rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.04);
+}
+
+.note-input {
+  height: 88rpx;
+  font-size: 28rpx;
+  color: #333333;
+  width: 100%;
+}
+
+/* 数字键盘 */
+.keyboard {
+  margin: 16rpx 24rpx 0;
+  background: #ffffff;
+  border-radius: 16rpx;
+  overflow: hidden;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.06);
+}
+
+.keyboard-row {
+  display: flex;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.keyboard-row:last-child {
+  border-bottom: none;
+}
+
+.key-btn {
+  flex: 1;
+  height: 110rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-right: 1rpx solid #f0f0f0;
+  background: #ffffff;
+  transition: background 0.1s;
+}
+
+.key-btn:last-child {
+  border-right: none;
+}
+
+.key-btn:active {
+  background: #f5f5f5;
+}
+
+.key-btn text {
+  font-size: 40rpx;
+  color: #333333;
+  font-weight: 500;
+}
+
+.key-dot text {
+  font-size: 48rpx;
+  color: #333333;
+}
+
+.key-del {
+  background: #f9f9f9;
+}
+
+.del-icon {
+  font-size: 36rpx !important;
+  color: #666666 !important;
+}
+
+/* 确认按钮 */
+.confirm-wrap {
+  padding: 24rpx 24rpx;
+  padding-bottom: calc(24rpx + env(safe-area-inset-bottom));
+  margin-top: auto;
+}
+
+.btn-confirm {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 96rpx;
+  background: linear-gradient(135deg, #07C160, #1aad19);
+  color: #ffffff;
+  border-radius: 48rpx;
+  font-size: 34rpx;
+  font-weight: 600;
+  letter-spacing: 2rpx;
+  border: none;
+  box-shadow: 0 6rpx 20rpx rgba(7, 193, 96, 0.4);
+}
+
+.btn-confirm::after {
+  border: none;
+}
+
+.btn-disabled {
+  background: #cccccc !important;
+  box-shadow: none !important;
+}

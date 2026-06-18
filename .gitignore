@@ -1,0 +1,20 @@
+# 微信开发者工具
+project.private.config.json
+
+# 依赖
+node_modules/
+cloudfunctions/**/node_modules/
+miniprogram_npm/
+
+# 日志与临时文件
+*.log
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# 本地配置（含真实 appid / 云环境 ID）
+config.local.js

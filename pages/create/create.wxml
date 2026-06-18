@@ -1,0 +1,225 @@
+<!-- pages/create/create.wxml - 创建目标页 -->
+<view class="page-container">
+
+  <!-- 步骤进度条 -->
+  <view class="steps-bar">
+    <view class="step {{currentStep >= 1 ? 'step-active' : ''}}">
+      <view class="step-circle">1</view>
+      <text class="step-label">基本信息</text>
+    </view>
+    <view class="step-line {{currentStep >= 2 ? 'step-line-active' : ''}}"></view>
+    <view class="step {{currentStep >= 2 ? 'step-active' : ''}}">
+      <view class="step-circle">2</view>
+      <text class="step-label">分摊设置</text>
+    </view>
+    <view class="step-line {{currentStep >= 3 ? 'step-line-active' : ''}}"></view>
+    <view class="step {{currentStep >= 3 ? 'step-active' : ''}}">
+      <view class="step-circle">3</view>
+      <text class="step-label">确认创建</text>
+    </view>
+  </view>
+
+  <!-- ======== 步骤1：基础信息 ======== -->
+  <view wx:if="{{currentStep === 1}}" class="step-content">
+
+    <!-- 目标图片上传 -->
+    <view class="card">
+      <text class="field-label">目标图片（可选）</text>
+      <view class="image-upload-wrap" bindtap="onChooseImage">
+        <image
+          wx:if="{{form.localImagePath}}"
+          class="preview-img"
+          src="{{form.localImagePath}}"
+          mode="aspectFill"
+        />
+        <view wx:elif="{{uploadingImage}}" class="upload-loading">
+          <view class="loading-spinner"></view>
+          <text style="font-size:24rpx;color:#999">上传中...</text>
+        </view>
+        <view wx:else class="upload-placeholder">
+          <text class="upload-icon">📷</text>
+          <text class="upload-hint">点击添加目标图片</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 目标名称 -->
+    <view class="card">
+      <text class="field-label">目标名称 <text class="required">*</text></text>
+      <input
+        class="field-input"
+        placeholder="如：去日本旅游、买新手机..."
+        placeholder-style="color:#cccccc"
+        maxlength="20"
+        value="{{form.name}}"
+        bindinput="onNameInput"
+      />
+      <text class="field-counter">{{form.name.length}}/20</text>
+    </view>
+
+    <!-- 目标金额 -->
+    <view class="card">
+      <text class="field-label">目标金额（元）<text class="required">*</text></text>
+      <view class="amount-input-wrap">
+        <text class="amount-prefix">¥</text>
+        <input
+          class="field-input amount-input"
+          placeholder="请输入金额"
+          placeholder-style="color:#cccccc"
+          type="digit"
+          value="{{form.totalAmount}}"
+          bindinput="onAmountInput"
+        />
+      </view>
+    </view>
+
+    <!-- 截止日期 -->
+    <view class="card">
+      <text class="field-label">截止日期 <text class="required">*</text></text>
+      <picker
+        mode="date"
+        value="{{form.deadline}}"
+        start="{{minDate}}"
+        bindchange="onDeadlineChange"
+      >
+        <view class="picker-display {{form.deadline ? '' : 'picker-placeholder'}}">
+          <text>{{form.deadline || '选择截止日期'}}</text>
+          <text class="picker-arrow">›</text>
+        </view>
+      </picker>
+    </view>
+
+    <button class="btn-next" bindtap="goToStep2">下一步：设置分摊</button>
+  </view>
+
+  <!-- ======== 步骤2：分摊设置 ======== -->
+  <view wx:elif="{{currentStep === 2}}" class="step-content">
+
+    <!-- 分摊模式选择 -->
+    <view class="card">
+      <text class="field-label">选择分摊方式</text>
+      <view class="split-mode-list">
+        <view
+          wx:for="{{splitModes}}"
+          wx:key="key"
+          class="split-mode-item {{splitMode === item.key ? 'split-mode-active' : ''}}"
+          bindtap="onSelectSplitMode"
+          data-mode="{{item.key}}"
+        >
+          <view class="split-mode-radio {{splitMode === item.key ? 'radio-active' : ''}}"></view>
+          <view class="split-mode-info">
+            <text class="split-mode-label">{{item.label}}</text>
+            <text class="split-mode-desc">{{item.desc}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 比例设置（ratio 模式） -->
+    <view class="card" wx:if="{{splitMode === 'ratio'}}">
+      <text class="field-label">设置出资比例（总和需为100）</text>
+      <view wx:for="{{members}}" wx:key="openid" class="member-ratio-item">
+        <text class="member-ratio-name">{{item.nickName}}</text>
+        <view class="ratio-input-wrap">
+          <input
+            class="ratio-input"
+            type="number"
+            value="{{item.ratio}}"
+            bindinput="onRatioInput"
+            data-idx="{{index}}"
+          />
+          <text class="ratio-unit">%</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 固定金额设置（custom 模式） -->
+    <view class="card" wx:if="{{splitMode === 'custom'}}">
+      <text class="field-label">设置各成员固定存入金额（元/天）</text>
+      <view wx:for="{{members}}" wx:key="openid" class="member-ratio-item">
+        <text class="member-ratio-name">{{item.nickName}}</text>
+        <view class="ratio-input-wrap">
+          <text class="ratio-unit">¥</text>
+          <input
+            class="ratio-input"
+            type="digit"
+            placeholder="0"
+            value="{{item.customAmount}}"
+            bindinput="onCustomAmountInput"
+            data-idx="{{index}}"
+          />
+        </view>
+      </view>
+    </view>
+
+    <!-- 每日应存预览 -->
+    <view class="card preview-card">
+      <text class="field-label">📋 每日存入预览</text>
+      <view class="preview-total">
+        <text class="preview-label">团队每日应存</text>
+        <text class="preview-amount">¥{{dailyTotalPreviewStr}}</text>
+      </view>
+      <view class="divider"></view>
+      <view wx:for="{{previewDaily}}" wx:key="openid" class="preview-item">
+        <text class="preview-name">{{item.nickName}}</text>
+        <text class="preview-per">¥{{item.amountStr}}</text>
+      </view>
+    </view>
+
+    <view class="btn-group">
+      <button class="btn-back" bindtap="goBack">上一步</button>
+      <button class="btn-next btn-next-flex" bindtap="goToStep3">下一步：确认</button>
+    </view>
+  </view>
+
+  <!-- ======== 步骤3：确认创建 ======== -->
+  <view wx:elif="{{currentStep === 3}}" class="step-content">
+    <view class="card confirm-card">
+      <text class="confirm-title">📋 目标信息确认</text>
+
+      <!-- 目标图片预览 -->
+      <view class="confirm-img-wrap" wx:if="{{form.localImagePath}}">
+        <image class="confirm-img" src="{{form.localImagePath}}" mode="aspectFill" />
+      </view>
+
+      <view class="confirm-row">
+        <text class="confirm-label">目标名称</text>
+        <text class="confirm-value">{{form.name}}</text>
+      </view>
+      <view class="confirm-row">
+        <text class="confirm-label">目标金额</text>
+        <text class="confirm-value text-primary">¥{{form.totalAmount}}</text>
+      </view>
+      <view class="confirm-row">
+        <text class="confirm-label">截止日期</text>
+        <text class="confirm-value">{{form.deadline}}</text>
+      </view>
+      <view class="confirm-row">
+        <text class="confirm-label">分摊方式</text>
+        <text class="confirm-value">{{splitMode === 'equal' ? '平均分摊' : splitMode === 'ratio' ? '按比例' : '固定金额'}}</text>
+      </view>
+      <view class="confirm-row">
+        <text class="confirm-label">团队每日</text>
+        <text class="confirm-value text-primary">¥{{dailyTotalPreviewStr}}</text>
+      </view>
+    </view>
+
+    <view class="create-tip">
+      <text>创建后会生成邀请码，可以分享给伙伴加入 🎉</text>
+    </view>
+
+    <view class="btn-group">
+      <button class="btn-back" bindtap="goBack">上一步</button>
+      <button
+        class="btn-next btn-next-flex {{submitting ? 'btn-disabled' : ''}}"
+        bindtap="onSubmit"
+        disabled="{{submitting}}"
+      >
+        {{submitting ? '创建中...' : '立即创建'}}
+      </button>
+    </view>
+  </view>
+
+  <!-- 底部安全区 -->
+  <view style="height: 80rpx;"></view>
+</view>

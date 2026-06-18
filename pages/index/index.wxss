@@ -1,0 +1,379 @@
+/* pages/index/index.wxss - 首页样式 */
+
+.page-container {
+  min-height: 100vh;
+  background: #f5f5f5;
+  padding-bottom: 40rpx;
+}
+
+/* 顶部用户信息栏 */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 48rpx 32rpx 32rpx;
+  background: linear-gradient(135deg, #07C160, #1aad19);
+}
+
+.header-left {
+  display: flex;
+  flex-direction: column;
+}
+
+.welcome-text {
+  display: flex;
+  align-items: center;
+}
+
+.text-sub {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 26rpx;
+}
+
+.user-name {
+  color: #ffffff;
+  font-size: 32rpx;
+  font-weight: 600;
+  margin-left: 4rpx;
+}
+
+.header-sub {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 24rpx;
+  margin-top: 8rpx;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+}
+
+.avatar-btn {
+  width: 88rpx;
+  height: 88rpx;
+  border-radius: 50%;
+  overflow: hidden;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.2);
+  border: 3rpx solid rgba(255, 255, 255, 0.5);
+}
+
+.avatar-btn::after {
+  border: none;
+}
+
+.user-avatar {
+  width: 88rpx;
+  height: 88rpx;
+  border-radius: 50%;
+}
+
+.avatar-placeholder {
+  width: 88rpx;
+  height: 88rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 44rpx;
+}
+
+/* 操作入口栏 */
+.action-bar {
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  padding: 24rpx 0;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.06);
+}
+
+.action-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.action-icon {
+  font-size: 44rpx;
+}
+
+.action-label {
+  font-size: 26rpx;
+  color: #333333;
+  font-weight: 500;
+}
+
+.action-divider {
+  width: 1rpx;
+  height: 60rpx;
+  background: #eeeeee;
+}
+
+/* 加载中 */
+.loading-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80rpx 0;
+}
+
+.loading-spinner {
+  width: 60rpx;
+  height: 60rpx;
+  border: 4rpx solid #e8e8e8;
+  border-top-color: #07C160;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin-bottom: 20rpx;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loading-text {
+  font-size: 26rpx;
+  color: #999999;
+}
+
+/* 目标列表 */
+.goal-list {
+  padding: 0 24rpx;
+}
+
+/* 目标卡片 */
+.goal-card {
+  background: #ffffff;
+  border-radius: 16rpx;
+  overflow: hidden;
+  margin-bottom: 24rpx;
+  box-shadow: 0 2rpx 16rpx rgba(0,0,0,0.08);
+}
+
+.goal-card-header {
+  position: relative;
+  height: 200rpx;
+}
+
+.goal-img-wrap {
+  width: 100%;
+  height: 100%;
+}
+
+.goal-img {
+  width: 100%;
+  height: 100%;
+}
+
+.goal-emoji-wrap {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #e8f9ef, #c8f0db);
+}
+
+.goal-emoji {
+  font-size: 80rpx;
+}
+
+/* badge */
+.goal-badge {
+  position: absolute;
+  top: 16rpx;
+  right: 16rpx;
+  padding: 6rpx 16rpx;
+  border-radius: 20rpx;
+  font-size: 22rpx;
+  font-weight: 500;
+}
+
+.badge-green {
+  background: rgba(7, 193, 96, 0.15);
+  color: #07C160;
+}
+
+.badge-orange {
+  background: rgba(255, 153, 0, 0.15);
+  color: #ff9900;
+}
+
+.badge-red {
+  background: rgba(250, 81, 81, 0.15);
+  color: #fa5151;
+}
+
+/* 卡片内容 */
+.goal-card-body {
+  padding: 24rpx;
+}
+
+.goal-name {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333333;
+  display: block;
+  margin-bottom: 20rpx;
+}
+
+/* 进度条 */
+.progress-section {
+  margin-bottom: 20rpx;
+}
+
+.progress-wrap {
+  height: 12rpx;
+  background: #e8e8e8;
+  border-radius: 6rpx;
+  overflow: hidden;
+  margin-bottom: 10rpx;
+}
+
+.progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #07C160, #1aad19);
+  border-radius: 6rpx;
+  transition: width 0.6s ease;
+  min-width: 4rpx;
+}
+
+.progress-text-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.progress-percent {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #07C160;
+}
+
+/* 底部 */
+.goal-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.daily-hint {
+  display: flex;
+  align-items: baseline;
+}
+
+.daily-amount {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #07C160;
+}
+
+/* 成员头像组 */
+.member-avatars {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.member-avatar-wrap {
+  width: 52rpx;
+  height: 52rpx;
+  border-radius: 50%;
+  border: 3rpx solid #ffffff;
+  overflow: hidden;
+  margin-left: -14rpx;
+}
+
+.member-avatar-wrap:first-child {
+  margin-left: 0;
+}
+
+.member-avatar {
+  width: 100%;
+  height: 100%;
+}
+
+.member-avatar-default {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #b2dfdb, #80cbc4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.member-avatar-default text {
+  font-size: 22rpx;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.member-more {
+  width: 52rpx;
+  height: 52rpx;
+  border-radius: 50%;
+  border: 3rpx solid #ffffff;
+  margin-left: -14rpx;
+  background: #e8e8e8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.member-more text {
+  font-size: 20rpx;
+  color: #999999;
+}
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 100rpx 60rpx;
+}
+
+.empty-icon {
+  font-size: 120rpx;
+  margin-bottom: 32rpx;
+}
+
+.empty-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #333333;
+  margin-bottom: 16rpx;
+}
+
+.empty-desc {
+  font-size: 28rpx;
+  color: #999999;
+  text-align: center;
+  line-height: 1.8;
+  margin-bottom: 48rpx;
+  white-space: pre-line;
+}
+
+.empty-btn {
+  width: 400rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 88rpx;
+  background: linear-gradient(135deg, #07C160, #1aad19);
+  color: #ffffff;
+  border-radius: 44rpx;
+  font-size: 32rpx;
+  font-weight: 600;
+  letter-spacing: 2rpx;
+  border: none;
+  box-shadow: 0 4rpx 16rpx rgba(7, 193, 96, 0.35);
+}
+
+.empty-btn::after {
+  border: none;
+}
